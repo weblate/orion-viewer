@@ -21,15 +21,19 @@ package universe.constellation.orion.viewer.prefs
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.preference.PreferenceManager
 import android.view.View
-import android.widget.TableLayout
-import android.widget.TableRow
+import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.view.ViewCompat
 import universe.constellation.orion.viewer.Action
 import universe.constellation.orion.viewer.OrionBaseActivity
 import universe.constellation.orion.viewer.R
+import universe.constellation.orion.viewer.TapZoneColors
+import universe.constellation.orion.viewer.dpToPixels
 import universe.constellation.orion.viewer.log
 
 class OrionTapActivity : OrionBaseActivity() {
@@ -42,16 +46,16 @@ class OrionTapActivity : OrionBaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.tap)
-        val table = findViewById<View>(R.id.tap_table) as TableLayout
+        val table = findViewById<ViewGroup>(R.id.tap_table)
+        val palette = TapZoneColors(table)
+        table.setBackgroundColor(palette.base)
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
         for (i in 0 until table.childCount) {
-            val row = table.getChildAt(i) as TableRow
+            val row = table.getChildAt(i) as ViewGroup
             for (j in 0 until row.childCount) {
                 val layout = row.getChildAt(j)
                 layout.isClickable = true
                 layout.isLongClickable = true
-                val shortText = layout.findViewById<View>(R.id.shortClick) as TextView
-                val longText = layout.findViewById<View>(R.id.longClick) as TextView
 
                 var shortCode = prefs.getInt(getKey(i, j, false), -1)
                 var longCode = prefs.getInt(getKey(i, j, true), -1)
@@ -61,10 +65,19 @@ class OrionTapActivity : OrionBaseActivity() {
                 if (longCode == -1) {
                     longCode = getDefaultAction(i, j, true)
                 }
-                val shortAction = Action.getAction(shortCode)
-                val longAction = Action.getAction(longCode)
-                shortText.text = resources.getString(shortAction.nameRes)
-                longText.text = resources.getString(longAction.nameRes)
+                ViewCompat.setBackground(layout, GradientDrawable().apply {
+                    cornerRadius = dpToPixels(8f).toFloat()
+                    setColor(Color.TRANSPARENT)
+                    setStroke(dpToPixels(1f).coerceAtLeast(1), palette.border)
+                })
+                layout.findViewById<TextView>(R.id.shortClick).apply {
+                    setTextColor(palette.text)
+                    setText(Action.getAction(shortCode).nameRes)
+                }
+                layout.findViewById<TextView>(R.id.longClick).apply {
+                    setTextColor(palette.text)
+                    setText(Action.getAction(longCode).nameRes)
+                }
                 val index = i * 3 + j
                 myCode[index][0] = shortCode
                 myCode[index][1] = longCode
@@ -90,12 +103,12 @@ class OrionTapActivity : OrionBaseActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode == Activity.RESULT_OK) {
-            if (activeView != null) {
-                val view = activeView!!.findViewById<View>(if (isLong) R.id.longClick else R.id.shortClick) as TextView
+            activeView?.let { cell ->
                 val code = data!!.getIntExtra("code", 0)
                 val action = Action.getAction(code)
                 myCode[index][if (isLong) 1 else 0] = action.code
-                view.text = resources.getString(action.nameRes)
+                val label = if (isLong) R.id.longClick else R.id.shortClick
+                cell.findViewById<TextView>(label).setText(action.nameRes)
 
                 val i = index / 3
                 val j = index % 3
