@@ -12,4 +12,8 @@
     <string name="msg_warning">Cảnh báo</string>
     <string name="msg_specify_keyword_for_search">Chỉ định từ khóa để tìm kiếm</string>
     <string name="recent_book_not_found">Không tìm thấy tệp: nó có thể đã bị chuyển đi hoặc xóa</string>
+    <string name="tap_guide_title">Chạm để lật trang</string>
+    <string name="tap_guide_settings">(Đổi thao tác chạm trong phần cài đặt)</string>
+    <string name="tap_guide_menu">Trình đơn</string>
+    <string name="tap_guide_close">Chạm vào màn hình để đóng hướng dẫn</string>
 </resources>

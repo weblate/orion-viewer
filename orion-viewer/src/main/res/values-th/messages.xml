@@ -22,5 +22,9 @@
     <string name="password_for_file">รหัสผ่านสำหรับไฟล์</string>
     <string name="wrong_outline_item">หน้าไม่ถูกต้อง: %s</string>
     <string name="tap_zones_header">การนำทางผ่าน Tap Zones: แอ็กชันโซนเริ่มต้น</string>
+    <string name="tap_guide_title">วิธีพลิกหน้าด้วยการแตะ</string>
+    <string name="tap_guide_settings">(เปลี่ยนการทำงานเมื่อแตะได้ในการตั้งค่า)</string>
+    <string name="tap_guide_menu">เมนู</string>
+    <string name="tap_guide_close">แตะที่ใดก็ได้เพื่อปิดคำแนะนำ</string>
     <string name="permission_directory_warning">เพื่อแสดงหนังสือของคุณในรายการโฟลเดอร์ Orion Viewer ต้องได้รับสิทธิ์เข้าถึงไฟล์ในอุปกรณ์ สิทธิ์นี้ใช้เพื่อค้นหาและอ่านหนังสือเท่านั้น\n\nหากไม่ให้สิทธิ์ คุณยังเปิดหนังสือได้จากแอปอื่น หรือผ่าน “เลือกไฟล์ในระบบ” ในเมนูด้านข้าง</string>
 </resources>

@@ -16,6 +16,10 @@
     <string name="string_cancel">Atcelt</string>
     <string name="string_close">Aizvērt</string>
     <string name="tap_zones_header">Navigācija, izmantojot Pieskāriena Zonas: noklusējuma darbības</string>
+    <string name="tap_guide_title">Kā pāršķirt lapas ar pieskārienu</string>
+    <string name="tap_guide_settings">(Pieskārienu darbības var mainīt iestatījumos)</string>
+    <string name="tap_guide_menu">Izvēlne</string>
+    <string name="tap_guide_close">Pieskarieties ekrānam, lai aizvērtu pamācību</string>
     <string name="permission_directory_warning">Lai grāmatas tiktu rādītas mapju sarakstā, Orion Viewer nepieciešama piekļuve ierīces failiem. Tā tiek izmantota tikai grāmatu atrašanai un lasīšanai.\n\nBez tās jebkuru grāmatu var atvērt no citas lietotnes vai ar sānu izvēlnes vienumu “Select file in system”.</string>
     <string name="permission_grant">Piešķirt…</string>
     <string name="string_apply">Pielietot</string>

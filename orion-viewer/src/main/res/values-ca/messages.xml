@@ -2,6 +2,10 @@
 <resources>
     <string name="warn_msg_no_dictionary">No s\'ha trobat el diccionari</string>
     <string name="tap_zones_header">Navegació via zones tàctils: zona d\'accions per defecte</string>
+    <string name="tap_guide_title">Com passar pàgina amb un toc</string>
+    <string name="tap_guide_settings">(Canvia les accions tàctils a les opcions)</string>
+    <string name="tap_guide_menu">Menú</string>
+    <string name="tap_guide_close">Toca la pantalla per tancar la guia</string>
     <string name="msg_select_word">Fes clic a la paraula!</string>
     <string name="ex_msg_operation_failed">Ha fallat l\'operació</string>
     <string name="msg_dialog_dismis">Descarta</string>

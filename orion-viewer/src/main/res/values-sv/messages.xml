@@ -21,6 +21,10 @@
     <string name="msg_specify_keyword_for_search">Ange sökord</string>
     <string name="recent_book_not_found">Filen hittades inte. Den kan ha flyttats eller tagits bort.</string>
     <string name="tap_zones_header">Navigering med tryckzoner: standardåtgärder</string>
+    <string name="tap_guide_title">Så bläddrar du med ett tryck</string>
+    <string name="tap_guide_settings">(Ändra tryckåtgärder i inställningarna)</string>
+    <string name="tap_guide_menu">Meny</string>
+    <string name="tap_guide_close">Tryck var som helst för att stänga guiden</string>
     <string name="permission_directory_warning">För att visa dina böcker i mapplistan behöver Orion Viewer åtkomst till filerna på enheten. Åtkomsten används bara för att hitta och läsa böcker.\n\nUtan den kan du fortfarande öppna valfri bok från en annan app eller med ”Välj fil i systemet” i sidomenyn.</string>
     <string name="permission_grant">Ge behörighet …</string>
 </resources>

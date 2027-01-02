@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_guide_title">如何輕觸翻頁</string>
+    <string name="tap_guide_settings">（可在設定中變更輕觸操作）</string>
+    <string name="tap_guide_menu">選單</string>
+    <string name="tap_guide_close">輕觸螢幕任意位置即可關閉提示</string>
+</resources>

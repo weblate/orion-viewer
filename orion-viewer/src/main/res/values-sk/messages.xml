@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="tap_guide_title">Ako otáčať strany ťuknutím</string>
+    <string name="tap_guide_settings">(Akcie pri ťuknutí zmeníte v nastaveniach)</string>
+    <string name="tap_guide_menu">Menu</string>
+    <string name="tap_guide_close">Ťuknutím kdekoľvek zatvoríte návod</string>
 </resources>

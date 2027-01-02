@@ -10,4 +10,8 @@
     <string name="msg_searching">Cherche…</string>
 
     <string name="msg_select_text">Sélection du texte</string>
+    <string name="tap_guide_title">Tourner les pages en touchant l’écran</string>
+    <string name="tap_guide_settings">(Modifiez les actions tactiles dans les paramètres)</string>
+    <string name="tap_guide_menu">Menu</string>
+    <string name="tap_guide_close">Touchez l’écran pour fermer ce guide</string>
 </resources>

@@ -23,4 +23,8 @@
     <string name="permission_directory_warning">Каб паказваць кнігі ў спісе папак, праграме патрэбны доступ да файлаў на прыладзе. Ён выкарыстоўваецца толькі для пошуку і чытання кніг.\n\nБез яго любую кнігу можна адкрыць з іншай праграмы або праз «Выбраць файл у сістэме» ў бакавым меню.</string>
     <string name="msg_warning">Папярэджанне</string>
     <string name="tap_zones_header">Навігацыя па зонах дотыку: дзеянні ў зонах па змаўчанні</string>
+    <string name="tap_guide_title">Як гартаць старонкі дотыкам</string>
+    <string name="tap_guide_settings">(Дзеянні пры дотыку можна змяніць у наладах)</string>
+    <string name="tap_guide_menu">Меню</string>
+    <string name="tap_guide_close">Дакраніцеся да экрана, каб закрыць падказку</string>
 </resources>

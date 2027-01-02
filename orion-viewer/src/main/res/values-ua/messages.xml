@@ -21,6 +21,10 @@
     <string name="password_for_file">Пароль для файлу</string>
     <string name="msg_error">Помилка</string>
     <string name="tap_zones_header">Навігація за допомогою сенсорних зон: дії зон за замовчуванням</string>
+    <string name="tap_guide_title">Як гортати сторінки дотиком</string>
+    <string name="tap_guide_settings">(Дії можна змінити в налаштуваннях)</string>
+    <string name="tap_guide_menu">Меню</string>
+    <string name="tap_guide_close">Торкніться екрана, щоб закрити підказку</string>
     <string name="recent_book_not_found">Не можу знайти файл книги!</string>
     <string name="wrong_outline_item">Неправильна сторінка: %s</string>
 </resources>

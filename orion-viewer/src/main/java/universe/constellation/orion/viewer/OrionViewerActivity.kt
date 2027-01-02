@@ -27,6 +27,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.doOnLayout
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withResumed
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.*
@@ -40,13 +41,12 @@ import universe.constellation.orion.viewer.analytics.PERMISSION_RESULT
 import universe.constellation.orion.viewer.analytics.PERMISSION_SHOWN
 import universe.constellation.orion.viewer.analytics.ProcessMemory
 import universe.constellation.orion.viewer.analytics.SHOW_ERROR_PANEL_DIALOG
-import universe.constellation.orion.viewer.analytics.TAP_HELP_DIALOG
 import universe.constellation.orion.viewer.android.describeEmptyFile
 import universe.constellation.orion.viewer.android.getFileInfo
 import universe.constellation.orion.viewer.android.isRestrictedAccessPath
 import universe.constellation.orion.viewer.device.Device
 import universe.constellation.orion.viewer.dialog.SearchDialog
-import universe.constellation.orion.viewer.dialog.TapHelpDialog
+import universe.constellation.orion.viewer.dialog.TapHelpFragment
 import universe.constellation.orion.viewer.dialog.create
 import universe.constellation.orion.viewer.document.Document
 import universe.constellation.orion.viewer.layout.SimpleLayoutStrategy
@@ -1146,14 +1146,24 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
 
     private fun doOnLayout(lastPageInfo1: LastPageInfo) {
         (view as View).doOnLayout {
-            if (globalOptions.isShowTapHelp) {
-                TapHelpDialog().show(supportFragmentManager, "TAP_HELP")
-
-                globalOptions.saveBooleanProperty(GlobalOptions.SHOW_TAP_HELP, false)
-                analytics.dialog(TAP_HELP_DIALOG, true)
-            }
             controller?.restorePosition(lastPageInfo1)
             controller?.pageLayoutManager?.updateCacheAndRender()
+            if (globalOptions.isShowTapHelp) showTapHelpWhenResumed(lastPageInfo1)
+        }
+    }
+
+    private fun showTapHelpWhenResumed(book: LastPageInfo) {
+        lifecycleScope.launch {
+            lifecycle.withResumed {
+                // The book may have changed while opening in the background.
+                if (isFinishing || controller == null || lastPageInfo !== book) return@withResumed
+                val manager = supportFragmentManager
+                if (!manager.isStateSaved && manager.findFragmentByTag(TapHelpFragment.TAG) == null) {
+                    manager.beginTransaction()
+                        .add(R.id.reader_content, TapHelpFragment(), TapHelpFragment.TAG)
+                        .commitNow()
+                }
+            }
         }
     }
 

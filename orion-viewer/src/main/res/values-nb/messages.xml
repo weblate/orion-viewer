@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_guide_title">Slik blar du med et trykk</string>
+    <string name="tap_guide_settings">(Endre trykkhandlinger i innstillingene)</string>
+    <string name="tap_guide_menu">Meny</string>
+    <string name="tap_guide_close">Trykk hvor som helst for å lukke veiledningen</string>
+</resources>

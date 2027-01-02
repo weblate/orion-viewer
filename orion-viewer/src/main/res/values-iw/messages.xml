@@ -2,4 +2,8 @@
 <resources>
     <string name="warn_msg_no_dictionary">מילון לא נמצא</string>
     <string name="ex_msg_operation_failed">פעולה נכשלה</string>
+    <string name="tap_guide_title">איך מדפדפים בהקשה</string>
+    <string name="tap_guide_settings">(אפשר לשנות את פעולות ההקשה בהגדרות)</string>
+    <string name="tap_guide_menu">תפריט</string>
+    <string name="tap_guide_close">לסגירת ההסבר יש להקיש על המסך</string>
 </resources>

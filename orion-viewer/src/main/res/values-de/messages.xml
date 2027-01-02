@@ -16,6 +16,10 @@
     <string name="msg_select_text">Text auswählen!</string>
     <string name="recent_book_not_found">Datei nicht gefunden: sie wurde vielleicht verschoben oder gelöscht</string>
     <string name="tap_zones_header">Navigation über Tippzonen: Standardzonenaktionen</string>
+    <string name="tap_guide_title">Durch Tippen umblättern</string>
+    <string name="tap_guide_settings">(Tippaktionen in den Einstellungen ändern)</string>
+    <string name="tap_guide_menu">Menü</string>
+    <string name="tap_guide_close">Zum Schließen auf den Bildschirm tippen</string>
     <string name="permission_directory_warning">Damit deine Bücher in der Ordnerliste angezeigt werden, braucht Orion Viewer Zugriff auf die Dateien des Geräts. Er wird nur zum Finden und Lesen von Büchern verwendet.\n\nAuch ohne ihn kannst du jedes Buch aus einer anderen App oder über „Datei im System auswählen“ im Seitenmenü öffnen.</string>
     <string name="permission_grant">Gewähren…</string>
     <string name="permission_cancel">Nicht jetzt</string>

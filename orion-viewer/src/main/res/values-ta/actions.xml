@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_next_page">அடுத்த பக்கம்</string>
+    <string name="action_prev_page">முந்தைய பக்கம்</string>
+</resources>

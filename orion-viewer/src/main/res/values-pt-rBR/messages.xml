@@ -17,6 +17,10 @@
     <string name="msg_error">Erro</string>
     <string name="msg_warning">Aviso</string>
     <string name="tap_zones_header">Navegação por zonas de toque: ações padrão</string>
+    <string name="tap_guide_title">Como virar a página com um toque</string>
+    <string name="tap_guide_settings">(Altere as ações de toque nas configurações)</string>
+    <string name="tap_guide_menu">Menu</string>
+    <string name="tap_guide_close">Toque na tela para fechar este guia</string>
     <string name="permission_directory_warning">Para mostrar seus livros na lista de pastas, o Orion Viewer precisa de acesso aos arquivos do dispositivo. Ele é usado apenas para encontrar e ler livros.\n\nSem ele, você ainda pode abrir qualquer livro a partir de outro app ou com “Selecionar arquivo no sistema” no menu lateral.</string>
     <string name="permission_grant">Permitir…</string>
     <string name="permission_cancel">Agora não</string>
