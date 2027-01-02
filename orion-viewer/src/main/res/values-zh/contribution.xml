@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="contribution_feature">在 GitHub Issues 中提出新功能需求。</string>
-    <string name="contribution_report_bug">报告错误并说明复现步骤。</string>
-    <string name="contribution_do_translation">把 应用程序 翻译成其他语言，或者编辑现在有的译文</string>
-    <string name="contribution_code">实现 更多功能 或者 修 bug</string>
-    <string name="contribution_design">给应用程序设计新的主题和/或新的用户界面/用户体验</string>
-    <string name="contribution_star">在 GitHub 上为 Orion Viewer 点亮星标。</string>
-    <string name="contribution_review">在 Google Play 或者别的平台上评论</string>
-    <string name="contribution_survey">参与调查帮助改进本应用！(5–10 分钟)</string>
-    <string name="contribution_vote">在 GitHub 上为你支持的议题的首条消息点个 👍。你的投票能帮助我们确定任务的优先级。</string>
-    <string name="contribution_discuss">在 GitHub Discussions 中提出想法或帮助其他读者。</string>
-    <string name="contribution_intro">Orion Viewer 是开源项目，您可以帮忙让它变得更好！</string>
+    <string name="contribution_feature"><b>请求功能</b>\n<small>在 GitHub 上开一个 issue。描述你想要解决的问题，以及该功能应如何运作。</small></string>
+    <string name="contribution_report_bug"><b>报告或确认 bug</b>\n<small>列出重现该 bug 的步骤、预期结果以及实际发生的情况。同时请提供设备型号和 Android 版本。</small></string>
+    <string name="contribution_do_translation"><b>改进翻译</b>\n<small>使用 Weblate 修正短语或添加语言。</small></string>
+    <string name="contribution_code"><b>贡献代码</b>\n<small>构建 Orion Viewer、修 bug 或添加功能。</small></string>
+    <string name="contribution_design"><b>设计建议</b>\n<small>在 GitHub 上建提出新主题或改进界面方法的建议。欢迎附上草图或截图。.</small></string>
+    <string name="contribution_star"><b>在 GitHub 上为 Orion Viewer 点亮星标</b>\n<small>在项目页面选择 Star 支持 Orion Viewer 并帮助其他人发现它。</small></string>
+    <string name="contribution_review"><b>留下评论</b>\n<small>在 Google Play 上把本应用告诉其他读者。</small></string>
+    <string name="contribution_survey"><b>填写调查问卷</b>\n<small>告诉我们哪些供能对你最重要。需要 5–10 分钟。</small></string>
+    <string name="contribution_vote"><b>支持一个 issue</b>\n<small>在 GitHub 上开一个 Issue，并第一条内容添加“点赞”回应。你的投票帮助我们决定先做什么。</small></string>
+    <string name="contribution_discuss"><b> 加入讨论</b>\n<small>在 GitHub Discussions 中提问、分享经验，或与其他读者探讨想法。</small></string>
+    <string name="contribution_intro">Orion Viewer 开源。即使你不写代码也可以帮忙。</string>
     <string name="survey_title">用户调查</string>
     <string name="survey_purpose">答案决定未来的功能。</string>
     <string name="survey_take">接受调查</string>
