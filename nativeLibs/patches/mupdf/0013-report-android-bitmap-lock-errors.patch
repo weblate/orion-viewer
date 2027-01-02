@@ -1,0 +1,19 @@
+diff --git a/platform/java/jni/android/androiddrawdevice.c b/platform/java/jni/android/androiddrawdevice.c
+--- a/platform/java/jni/android/androiddrawdevice.c
++++ b/platform/java/jni/android/androiddrawdevice.c
+@@ -130,6 +130,14 @@
+ 	if (ret != ANDROID_BITMAP_RESULT_SUCCESS)
+ 	{
++		char message[192];
++		int pending = (*env)->ExceptionCheck(env);
+ 		info->pixmap->samples = NULL;
+-		jni_throw_run_imp(env, "bitmap lock failed in DrawDevice call");
++		fz_snprintf(message, sizeof message,
++			"bitmap lock failed in DrawDevice call (AndroidBitmap_lockPixels=%d, pendingException=%d, bitmap=%dx%d, offset=%d,%d)",
++			ret, pending, info->width, info->height, info->xOffset, info->yOffset);
++		/* ThrowNew requires a clear JNI exception state. */
++		if (pending)
++			(*env)->ExceptionClear(env);
++		jni_throw_run_imp(env, message);
+ 		return 1;
+ 	}
