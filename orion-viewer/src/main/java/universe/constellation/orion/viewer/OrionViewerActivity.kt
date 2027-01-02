@@ -3,6 +3,7 @@ package universe.constellation.orion.viewer
 import universe.constellation.orion.viewer.dialog.initOptionDialogPanel
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -92,8 +93,18 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
     @JvmField
     var _isResumed: Boolean = false
 
-     val selectionAutomata: SelectionAutomata by lazy {
-        SelectionAutomata(this)
+    private val selection = lazy { SelectionAutomata(this) }
+    val selectionAutomata: SelectionAutomata by selection
+
+    private val openDialogs = mutableSetOf<Dialog>()
+
+    /** For one-shot dialogs. Release dismissed windows even if the book stays open. */
+    internal fun trackDialog(dialog: Dialog, onDismiss: (() -> Unit)? = null) {
+        openDialogs.add(dialog)
+        dialog.setOnDismissListener {
+            openDialogs.remove(dialog)
+            onDismiss?.invoke()
+        }
     }
 
     private var newTouchProcessor: NewTouchProcessor? = null
@@ -718,6 +729,9 @@ class OrionViewerActivity : OrionBaseActivity(viewerType = Device.VIEWER_ACTIVIT
     }
 
     override fun onDestroy() {
+        if (selection.isInitialized()) selectionAutomata.dismiss()
+        openDialogs.forEach { it.dismiss() }
+        openDialogs.clear()
         super.onDestroy()
         log("onDestroy")
         destroyController()

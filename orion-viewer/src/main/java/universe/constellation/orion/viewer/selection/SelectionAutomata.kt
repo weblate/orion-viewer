@@ -264,8 +264,8 @@ class SelectionAutomata(activity: OrionViewerActivity) :
             if (!dialog.isShowing) {
                 //TODO: refactor
                 dialog.setOnShowListener { dialog2: DialogInterface? ->
-                    selectedTextActions.show(text, occupiedArea)
                     dialog.setOnShowListener(null)
+                    if (dialog.isShowing) selectedTextActions.show(text, occupiedArea)
                 }
                 startTextSelection(true, translate = false, quite = true)
                 state = STATE.ACTIVE_SELECTION
@@ -290,6 +290,12 @@ class SelectionAutomata(activity: OrionViewerActivity) :
             resetState(isSingleWord, translate)
             isRectSelection = !isSingleWord
         }
+    }
+
+    fun dismiss() {
+        actions?.dismissOnlyDialog()
+        actions = null
+        dialog.dismiss()
     }
 
     private fun resetState(isSingleWord: Boolean, translate: Boolean) {

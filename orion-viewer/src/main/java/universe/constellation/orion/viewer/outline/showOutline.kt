@@ -133,6 +133,7 @@ fun showOutline(controller: Controller, activity: OrionViewerActivity) {
             }
 
             dialog.setCanceledOnTouchOutside(true)
+            activity.trackDialog(dialog)
             dialog.show()
 
             /* The whole screen: a fixed size keeps the dialog from jumping between the long

@@ -148,13 +148,10 @@ open class FallbackDialogs {
              }
          }
 
-         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
-             builder.setOnDismissListener { _ ->
-                 activity.analytics.dialog(FALLBACK_DIALOG, false)
-             }
-         }
-
          val alertDialog = builder.create()
+         activity.trackDialog(alertDialog) {
+             activity.analytics.dialog(FALLBACK_DIALOG, false)
+         }
 
          val fallbacks = view.findViewById<ListView>(R.id.intent_fallback_list)
          fallbacks.adapter = ArrayAdapter(activity, android.R.layout.simple_list_item_1, list.map { ResourceIdAndString(it, activity.getString(it)) })
